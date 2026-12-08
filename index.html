@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Interface SmartScanCargo para análise de imagens de raio X e HEMD.">
   <title>SmartScanCargo</title>
-  <link rel="stylesheet" href="style.css?v=20261207-finalizar">
+  <link rel="stylesheet" href="style.css?v=20261207-regiao">
 </head>
 <body>
   <section id="loginScreen" class="login-screen" aria-labelledby="loginTitle">
@@ -41,6 +41,16 @@
       <button id="resetButton" class="action-button" type="button">Restaurar Início</button>
       <button id="finishPageButton" class="action-button finish-page-button" type="button">Finalizar Página</button>
     </section>
+
+      <section class="region-toolbar" aria-label="Carregamento por região">
+        <button id="regionToggle" class="action-button region-toggle" type="button" aria-expanded="false" aria-controls="regionForm">Carregar Imagens de Uma Região Específica</button>
+        <form id="regionForm" class="region-form" hidden>
+          <label for="regionStart">Imagem inicial:</label>
+          <input id="regionStart" type="number" min="1" step="1" required placeholder="Ex.: 150">
+          <button id="regionLoad" class="action-button region-load" type="submit">Carregar</button>
+        </form>
+        <span id="regionIndicator" class="region-indicator" role="status" hidden></span>
+      </section>
 
     <section class="image-section">
       <h1>Raio-X Image</h1>
@@ -161,6 +171,6 @@
       });
     })();
   </script>
-  <script src="script.js?v=20261014-removed-hemd-02"></script>
+  <script src="script.js?v=20261207-regiao"></script>
 </body>
 </html>
