@@ -137,8 +137,8 @@ button, textarea { font: inherit; }
 
 .toolbar {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
   margin: 18px 0 26px;
 }
 
@@ -284,3 +284,7 @@ button:disabled { opacity: .42; cursor: not-allowed; }
 /* Rodapé sem o botão Configuração */
 .footer-actions { display: flex; justify-content: flex-end; }
 .footer-actions .current-item { justify-self: auto; }
+
+/* Finalizar Página */
+.action-button.finish-page-button { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+.action-button.finish-page-button:hover:not(:disabled) { background: #991b1b; border-color: #991b1b; }

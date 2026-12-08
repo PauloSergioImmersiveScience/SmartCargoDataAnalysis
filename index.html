@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Interface SmartScanCargo para análise de imagens de raio X e HEMD.">
   <title>SmartScanCargo</title>
-  <link rel="stylesheet" href="style.css?v=20261014-hemd-palette">
+  <link rel="stylesheet" href="style.css?v=20261207-finalizar">
 </head>
 <body>
   <section id="loginScreen" class="login-screen" aria-labelledby="loginTitle">
     <form id="loginForm" class="login-card">
-      <img src="assets/SmartSCargo_ An#U00e1lise_de_Dados.png" alt="SmartScanCargo - Intelligent Vision for Logistics" class="login-logo">
+      <img src="assets/SmartSCargo_ Analise_de_Dados.png" alt="SmartScanCargo - Intelligent Vision for Logistics" class="login-logo">
       <p id="loginTitle" class="login-subtitle">IA X-ray Cargo Analysis</p>
       <label for="passwordInput">Access password</label>
       <div class="password-wrapper">
@@ -26,7 +26,7 @@
 
   <main id="appShell" class="app-shell" hidden>
     <header class="brand-row">
-      <img src="assets/SmartSCargo_ An#U00e1lise_de_Dados.png" alt="SmartScanCargo - Intelligent Vision for Logistics" class="logo">
+      <img src="assets/SmartSCargo_ Analise_de_Dados.png" alt="SmartScanCargo - Intelligent Vision for Logistics" class="logo">
       <div class="dataset-control">
         <label for="datasetPath">Pasta local do dataset</label>
         <input id="datasetPath" class="dataset-path" type="text" readonly placeholder="Clique para escolher a pasta" title="Clique para escolher ou autorizar a pasta do dataset">
@@ -39,6 +39,7 @@
       <button id="uploadButton" class="action-button" type="button">UpLoad Images</button>
       <button id="undoButton" class="action-button" type="button" disabled>Passo Anterior</button>
       <button id="resetButton" class="action-button" type="button">Restaurar Início</button>
+      <button id="finishPageButton" class="action-button finish-page-button" type="button">Finalizar Página</button>
     </section>
 
     <section class="image-section">
@@ -131,6 +132,15 @@
         togglePassword.setAttribute("aria-label", showPassword ? "Ocultar senha" : "Exibir senha");
         togglePassword.title = showPassword ? "Ocultar senha" : "Exibir senha";
         passwordInput.focus();
+      });
+
+      document.querySelector("#finishPageButton").addEventListener("click", () => {
+        if (!window.confirm("Deseja finalizar a página? A análise em andamento será encerrada.")) return;
+        appShell.hidden = true;
+        window.close();
+        // Abas abertas manualmente podem não permitir window.close().
+        // Nesse caso, recarrega para encerrar o estado atual e voltar ao login.
+        window.location.reload();
       });
 
       loginForm.addEventListener("submit", event => {
